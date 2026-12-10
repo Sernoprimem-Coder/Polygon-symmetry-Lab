@@ -91,7 +91,7 @@ export default function App() {
   }
   function onPointerDown(e,i) { e.currentTarget.setPointerCapture(e.pointerId); setDragging(i) }
   function onPointerMove(e) { if(dragging!==null && shape==='custom') {const p=svgPoint(e);setCustom(old=>old.map((v,i)=>i===dragging?{x:Math.max(-1.2,Math.min(1.2,p.x)),y:Math.max(-1.2,Math.min(1.2,p.y))}:v))} }
-  function onCanvasClick(e) { if(adding && shape==='custom' && e.target.tagName==='svg') {setCustom(old=>[...old,svgPoint(e)]);setAdding(false)} }
+  function onCanvasClick(e) { if(adding && shape==='custom' && ['svg','rect'].includes(e.target.tagName)) {setCustom(old=>[...old,svgPoint(e)]);setAdding(false)} }
   function chooseShape(k) {setShape(k);setRotation(0);setTested(null);setFolding(false)}
   function nextQuestion() {if(qIndex<quiz.length-1){setQIndex(qIndex+1);setSelected(null);setAnswered(false)}}
   function answer(i) {if(answered)return;setSelected(i);setAnswered(true);if(i===quiz[qIndex].correct)setScore(s=>s+1)}
